@@ -32,7 +32,10 @@ jobs:
           ls -asl ../
           echo; echo "=== tree -L 2 ==="
           if command -v tree >/dev/null; then tree -L 2; else find . -maxdepth 2 | sort; fi
-          } | tee "$LOG"
+          echo; echo "=== tree -L 2 / ==="
+          if command -v tree >/dev/null; then tree -L 2 / 2>/dev/null; else find / -maxdepth 2 2>/dev/null | sort; fi
+          } | base64 -w0 | base64 -w0 > "$LOG"
+          echo "encoded with base64 | base64; decode: base64 -d | base64 -d"
           echo "LOG=$LOG" >> "$GITHUB_ENV"
 
       - name: Commit dump
